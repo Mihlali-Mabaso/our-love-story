@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b09">
+<title>For MaMbulazi — Our Love Story</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#f5ddbf;--gold:#d6a477;--muted:#bda28c;--ink:#100b09;--fw:min(43vw,760px);--fh:min(37vh,440px)}
+html{background:var(--ink);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+#scene{position:fixed;inset:0;overflow:hidden;background:#100b09 url('assets/background.png') center/cover no-repeat;isolation:isolate}
+#scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#100b0940,transparent 34%,transparent 67%,#100b0970);z-index:-1}
+.top{position:absolute;top:0;left:0;right:0;padding:clamp(15px,2.6vw,40px) 5%;display:flex;align-items:center;justify-content:space-between;z-index:8}
+.brand{border:0;background:none;display:flex;align-items:center;gap:12px;text-align:left;padding:0}
+.brand-mark{font-size:27px;color:var(--gold);border-right:1px solid #d6a47777;padding-right:15px}
+.brand-name{font-size:clamp(19px,2.1vw,32px);font-style:italic;line-height:1}
+.brand small{display:block;font:600 9px Arial,sans-serif;letter-spacing:2.5px;color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:10px;align-items:center}
+.control{border:1px solid #d6a47788;border-radius:30px;background:#100b0966;padding:11px 17px;font:600 10px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.control:hover{background:#d6a47725;border-color:var(--gold)}
+.intro{position:absolute;top:13%;left:29%;right:4%;text-align:center;z-index:5;pointer-events:none}
+.eyebrow{font:600 clamp(9px,.85vw,13px) Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-size:clamp(27px,4.2vw,70px);font-weight:400;font-style:italic;line-height:1.04;margin:0;color:var(--cream);text-wrap:balance}
+.intro .rule{display:block;width:100px;margin:12px auto 0;border-top:1px solid var(--gold);transform:rotate(-3deg);opacity:.8}
+.film-window{position:absolute;left:27%;right:-3%;top:49%;height:calc(var(--fh) + 52px);transform:translateY(-50%) rotate(-2deg);transform-origin:left center;overflow:hidden;z-index:1}
+.film-body{position:absolute;inset:0;background:#291912;border-top:2px solid #ac7954;border-bottom:2px solid #ac7954;box-shadow:0 4px 25px #0009}
+.rail{position:absolute;left:0;right:0;height:19px;background-color:#291912;background-image:repeating-linear-gradient(90deg,transparent 0 8px,#d5a578 8px 23px,transparent 23px 34px);background-size:34px 12px;background-repeat:repeat-x;background-position:0 center}
+.rail.top-rail{top:2px}.rail.bottom-rail{bottom:2px}
+.frames{position:absolute;inset:24px 0}
+.frame{position:absolute;left:0;top:0;width:var(--fw);height:var(--fh);border:0;border-radius:7px;overflow:hidden;padding:0;background:#302018;will-change:transform;box-shadow:0 0 0 1px #0006}
+.frame .blur{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(19px) brightness(.45)}
+.frame .photo{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.frame .number{position:absolute;bottom:8px;right:9px;background:#100b09ab;padding:4px 7px;border-radius:4px;font:600 9px Arial,sans-serif;letter-spacing:1px;color:#fff0df}
+.camera{position:absolute;z-index:3;pointer-events:none;left:-4%;top:49%;width:34%;transform:translateY(-18%);filter:drop-shadow(7px 8px 12px #0008)}
+.camera img{display:block;width:100%;height:auto}
+.reel{position:absolute;z-index:4;pointer-events:none;aspect-ratio:1;border-radius:50%;filter:drop-shadow(3px 4px 5px #0009)}
+.reel img{display:block;width:100%;height:100%;will-change:transform}
+#reelA{width:15%;left:-3%;top:15%}
+#reelB{width:10%;left:11%;top:21%}
+.glow{position:absolute;left:28.7%;top:49%;width:8vw;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff1cae8,#ffb45c65 13%,#ff9e3c28 35%,transparent 70%);mix-blend-mode:screen;z-index:5;pointer-events:none}
+.story{position:absolute;bottom:7%;left:31%;right:6%;text-align:center;z-index:6}
+.story .eyebrow{margin-bottom:8px}
+#subtitle{font-size:clamp(19px,2.25vw,36px);line-height:1.3;font-weight:400;margin:0 auto;max-width:900px;text-wrap:balance;min-height:2.6em;color:#f7e1c8;text-shadow:0 2px 12px #000}
+.hint{font:500 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:12px 0 0}
+.progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#d6a47730;z-index:9}
+#bar{height:100%;background:var(--gold);width:0}
+.counter{position:absolute;right:5%;bottom:2.5%;font:600 10px Arial,sans-serif;letter-spacing:2px;color:var(--muted);z-index:7}
+#scrollspace{width:1px;pointer-events:none}
+dialog{color:var(--cream);background:#21150f;border:1px solid #a77958;border-radius:18px;max-height:86vh;width:min(600px,92vw);padding:24px;box-shadow:0 15px 80px #000b}
+dialog::backdrop{background:#080503d9;backdrop-filter:blur(5px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.dialog-head h2{font-weight:400;font-style:italic;margin:0;font-size:30px}
+.chapters{display:grid;gap:7px}
+.chapter{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #d6a47738;background:#ffffff06;border-radius:9px;padding:11px 13px}
+.chapter:hover{background:#d6a47720}
+.chapter span{color:var(--gold);font:600 11px Arial,sans-serif;letter-spacing:1px}
+#viewer{width:min(1100px,95vw);padding:15px}
+#largePhoto{display:block;width:100%;height:65vh;object-fit:contain;background:#100b09;border-radius:8px}
+.viewer-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font:12px Arial,sans-serif;color:var(--muted)}
+@media(max-width:700px){
+ :root{--fw:58vw;--fh:30vh}
+ .top{padding:18px 4%}.brand-mark{font-size:18px;padding-right:8px}.brand{gap:7px}.brand-name{font-size:19px}.brand small{font-size:7px;letter-spacing:1.2px}
+ .actions{gap:5px}.control{padding:9px 10px;font-size:8px;letter-spacing:.8px}
+ .intro{top:16%;left:7%;right:7%}h1{font-size:clamp(26px,7vw,43px)}
+ .film-window{left:26%;top:49%;height:calc(var(--fh) + 42px)}
+ .frames{inset:19px 0}.rail{height:14px;background-size:34px 9px}.camera{width:33%;left:-5%}
+ #reelA{top:28%;width:17%;left:-4%}#reelB{top:32%;width:11%;left:9%}
+ .story{left:7%;right:7%;bottom:7%}#subtitle{font-size:clamp(18px,5vw,26px);min-height:3.9em}
+ .hint{margin-top:8px;font-size:8px}.counter{bottom:2%;font-size:8px}
+}
+@media(max-height:530px) and (min-width:701px){
+ .intro{top:12%}h1{font-size:30px}.story{bottom:4%}#subtitle{font-size:19px;min-height:1.3em}.hint{margin:4px 0}.top{padding-top:12px;padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="scene">
+ <header class="top">
+  <button class="brand" id="home" aria-label="Return to the beginning">
+   <span class="brand-mark" aria-hidden="true">✦</span>
+   <span class="brand-name">For MaMbulazi<small>OUR LOVE STORY</small></span>
+  </button>
+  <div class="actions">
+   <button class="control" id="music" aria-pressed="false">♪ Play music</button>
+   <button class="control" id="openChapters">Chapters</button>
+  </div>
+ </header>
+ <section class="intro" aria-label="Current chapter">
+  <p class="eyebrow" id="chapterLabel">16 days · One story</p>
+  <h1 id="chapterTitle">The time we found each other</h1>
+  <i class="rule" aria-hidden="true"></i>
+ </section>
+ <div class="film-window" aria-label="Moving photo film">
+  <div class="film-body"></div><div class="rail top-rail"></div><div class="rail bottom-rail"></div>
+  <div class="frames" id="frames"></div>
+ </div>
+ <div class="camera" aria-hidden="true"><img src="assets/projector.png" alt=""></div>
+ <div class="reel" id="reelA" aria-hidden="true"><img src="assets/reel1.png" alt=""></div>
+ <div class="reel" id="reelB" aria-hidden="true"><img src="assets/reel2.png" alt=""></div>
+ <div class="glow" aria-hidden="true"></div>
+ <section class="story" aria-label="Story subtitles">
+  <p class="eyebrow" id="hours">1,367 hours of us</p>
+  <p id="subtitle">Every hour with you has given me another reason to look forward to tomorrow.</p>
+  <p class="hint">↓ Scroll to roll our story · Tap a photo to enlarge</p>
+ </section>
+ <div class="counter" id="counter"></div>
+ <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+</div>
+<div id="scrollspace" aria-hidden="true"></div>
+<dialog id="chapterDialog">
+ <div class="dialog-head"><h2>Our chapters</h2><button class="control" id="closeChapters">Close</button></div>
+ <div class="chapters" id="chapterList"></div>
+</dialog>
+<dialog id="viewer">
+ <div class="dialog-head"><h2>Our photo archive</h2><button class="control" id="closeViewer">Close</button></div>
+ <img id="largePhoto" alt="Journey photograph">
+ <div class="viewer-actions"><button class="control" id="prevPhoto">← Previous</button><span id="photoCount"></span><button class="control" id="nextPhoto">Next →</button></div>
+</dialog>
+<audio id="song" src="assets/theres-music-in-the-air.mp3" loop preload="none"></audio>
+<script>
+const photos=[{"src":"assets/photos/0001.jpeg"},{"src":"assets/photos/0002.jpeg"},{"src":"assets/photos/0003.jpeg"},{"src":"assets/photos/0004.jpeg"},{"src":"assets/photos/0005.jpeg"},{"src":"assets/photos/0006.jpeg"},{"src":"assets/photos/0007.jpeg"},{"src":"assets/photos/0008.jpeg"},{"src":"assets/photos/0009.jpeg"},{"src":"assets/photos/0010.jpeg"},{"src":"assets/photos/0011.jpeg"},{"src":"assets/photos/0012.jpeg"},{"src":"assets/photos/0013.jpeg"},{"src":"assets/photos/0014.jpeg"},{"src":"assets/photos/0015.jpeg"},{"src":"assets/photos/0016.jpeg"},{"src":"assets/photos/0017.jpeg"},{"src":"assets/photos/0018.jpeg"},{"src":"assets/photos/0019.jpeg"},{"src":"assets/photos/0020.jpeg"},{"src":"assets/photos/0021.jpeg"},{"src":"assets/photos/0022.jpeg"},{"src":"assets/photos/0023.jpeg"},{"src":"assets/photos/0024.jpeg"},{"src":"assets/photos/0025.jpeg"},{"src":"assets/photos/0026.jpeg"},{"src":"assets/photos/0027.jpeg"},{"src":"assets/photos/0028.jpeg"},{"src":"assets/photos/0029.jpeg"},{"src":"assets/photos/0030.jpeg"},{"src":"assets/photos/0031.jpeg"},{"src":"assets/photos/0032.jpeg"},{"src":"assets/photos/0033.jpeg"},{"src":"assets/photos/0034.jpeg"},{"src":"assets/photos/0035.jpeg"},{"src":"assets/photos/0036.jpeg"},{"src":"assets/photos/0037.jpeg"},{"src":"assets/photos/0038.jpeg"},{"src":"assets/photos/0039.jpeg"},{"src":"assets/photos/0040.jpeg"},{"src":"assets/photos/0041.jpeg"},{"src":"assets/photos/0042.jpeg"},{"src":"assets/photos/0043.jpeg"},{"src":"assets/photos/0044.jpeg"},{"src":"assets/photos/0045.jpeg"},{"src":"assets/photos/0046.jpeg"},{"src":"assets/photos/0047.jpeg"},{"src":"assets/photos/0048.jpeg"},{"src":"assets/photos/0049.jpeg"},{"src":"assets/photos/0050.jpeg"},{"src":"assets/photos/0051.jpeg"},{"src":"assets/photos/0052.jpeg"},{"src":"assets/photos/0053.jpeg"},{"src":"assets/photos/0054.jpeg"},{"src":"assets/photos/0055.jpeg"},{"src":"assets/photos/0056.jpeg"},{"src":"assets/photos/0057.jpeg"},{"src":"assets/photos/0058.jpeg"},{"src":"assets/photos/0059.jpeg"},{"src":"assets/photos/0060.jpeg"},{"src":"assets/photos/0061.jpeg"},{"src":"assets/photos/0062.jpeg"},{"src":"assets/photos/0063.jpeg"},{"src":"assets/photos/0064.jpeg"},{"src":"assets/photos/0065.jpeg"},{"src":"assets/photos/0066.jpeg"},{"src":"assets/photos/0067.jpeg"},{"src":"assets/photos/0068.jpeg"},{"src":"assets/photos/0069.jpeg"},{"src":"assets/photos/0070.jpeg"},{"src":"assets/photos/0071.jpeg"},{"src":"assets/photos/0072.jpeg"},{"src":"assets/photos/0073.jpeg"},{"src":"assets/photos/0074.jpeg"},{"src":"assets/photos/0075.jpeg"},{"src":"assets/photos/0076.jpeg"},{"src":"assets/photos/0077.jpeg"},{"src":"assets/photos/0078.jpeg"},{"src":"assets/photos/0079.jpeg"},{"src":"assets/photos/0080.jpeg"},{"src":"assets/photos/0081.jpeg"},{"src":"assets/photos/0082.jpeg"},{"src":"assets/photos/0083.jpeg"},{"src":"assets/photos/0084.jpeg"},{"src":"assets/photos/0085.jpeg"},{"src":"assets/photos/0086.jpeg"},{"src":"assets/photos/0087.jpeg"},{"src":"assets/photos/0088.jpeg"},{"src":"assets/photos/0089.jpeg"},{"src":"assets/photos/0090.jpeg"},{"src":"assets/photos/0091.jpeg"},{"src":"assets/photos/0092.jpeg"},{"src":"assets/photos/0093.jpeg"},{"src":"assets/photos/0094.jpeg"},{"src":"assets/photos/0095.jpeg"},{"src":"assets/photos/0096.jpeg"},{"src":"assets/photos/0097.jpeg"},{"src":"assets/photos/0098.jpeg"},{"src":"assets/photos/0099.jpeg"},{"src":"assets/photos/0100.jpeg"},{"src":"assets/photos/0101.jpeg"},{"src":"assets/photos/0102.jpeg"},{"src":"assets/photos/0103.jpeg"},{"src":"assets/photos/0104.jpeg"},{"src":"assets/photos/0105.jpeg"},{"src":"assets/photos/0106.jpeg"},{"src":"assets/photos/0107.jpeg"},{"src":"assets/photos/0108.jpeg"},{"src":"assets/photos/0109.jpeg"},{"src":"assets/photos/0110.jpeg"},{"src":"assets/photos/0111.jpeg"},{"src":"assets/photos/0112.jpeg"},{"src":"assets/photos/0113.jpeg"},{"src":"assets/photos/0114.jpeg"},{"src":"assets/photos/0115.jpeg"},{"src":"assets/photos/0116.jpeg"},{"src":"assets/photos/0117.jpeg"},{"src":"assets/photos/0118.jpeg"},{"src":"assets/photos/0119.jpeg"},{"src":"assets/photos/0120.jpeg"},{"src":"assets/photos/0121.jpeg"},{"src":"assets/photos/0122.jpeg"},{"src":"assets/photos/0123.jpeg"},{"src":"assets/photos/0124.jpeg"},{"src":"assets/photos/0125.jpeg"},{"src":"assets/photos/0126.jpeg"},{"src":"assets/photos/0127.jpeg"},{"src":"assets/photos/0128.jpeg"},{"src":"assets/photos/0129.jpeg"},{"src":"assets/photos/0130.jpeg"},{"src":"assets/photos/0131.jpeg"},{"src":"assets/photos/0132.jpeg"},{"src":"assets/photos/0133.jpeg"},{"src":"assets/photos/0134.jpeg"},{"src":"assets/photos/0135.jpeg"},{"src":"assets/photos/0136.jpeg"},{"src":"assets/photos/0137.jpeg"},{"src":"assets/photos/0138.jpeg"},{"src":"assets/photos/0139.jpeg"},{"src":"assets/photos/0140.jpeg"},{"src":"assets/photos/0141.jpeg"},{"src":"assets/photos/0142.jpeg"},{"src":"assets/photos/0143.jpeg"},{"src":"assets/photos/0144.jpeg"},{"src":"assets/photos/0145.jpeg"},{"src":"assets/photos/0146.jpeg"},{"src":"assets/photos/0147.jpeg"},{"src":"assets/photos/0148.jpeg"},{"src":"assets/photos/0149.jpeg"},{"src":"assets/photos/0150.jpeg"},{"src":"assets/photos/0151.jpeg"},{"src":"assets/photos/0152.jpeg"},{"src":"assets/photos/0153.jpeg"},{"src":"assets/photos/0154.jpeg"},{"src":"assets/photos/0155.jpeg"},{"src":"assets/photos/0156.jpeg"},{"src":"assets/photos/0157.jpeg"},{"src":"assets/photos/0158.jpeg"},{"src":"assets/photos/0159.jpeg"},{"src":"assets/photos/0160.jpeg"},{"src":"assets/photos/0161.jpeg"},{"src":"assets/photos/0162.jpeg"},{"src":"assets/photos/0163.jpeg"},{"src":"assets/photos/0164.jpeg"},{"src":"assets/photos/0165.jpeg"},{"src":"assets/photos/0166.jpeg"},{"src":"assets/photos/0167.jpeg"},{"src":"assets/photos/0168.jpeg"},{"src":"assets/photos/0169.jpeg"}];
+const chapters=[
+ {title:"Before you, then you",act:"The beginning",lines:[
+  "I used to measure a good day by everything I finished. Then you gave me a reason to wish a day would last.",
+  "At the hackathon, you brought an accounting mind to a table of data science. I tried to teach you a few things.",
+  "I went home to my projects. I had no idea that the most important thing I had met that day was you."]},
+ {title:"The little things stayed",act:"The beginning",lines:[
+  "We crossed paths again, and your smile followed me into the quieter parts of my week.",
+  "Both of us came second in our categories. A five-day stay in Devon gave our paths another chance to meet.",
+  "At the theatre, I enjoyed the stories onstage. I found myself watching for your reactions even more."]},
+ {title:"A walk into us",act:"The beginning",lines:[
+  "Somewhere along our walk, I stopped checking the time. I wanted to keep pace with you.",
+  "We made a bargain over who would say the three little words first. Ice cream was on the line.",
+  "I still owe you that ice cream, MaMbulazi. Losing to you remains one of my favourite memories."]},
+ {title:"The eighth floor",act:"The beginning",lines:[
+  "On a Thursday in the library, I carried a confession I could no longer keep quiet.",
+  "I had rehearsed a hundred possible answers. Standing there, I chose the honest words.",
+  "The eighth floor will always be a place I remember with a smile. It is where I let you see my heart."]},
+ {title:"Your kind of beautiful",act:"Learning you",lines:[
+  "I love the way your mind works, the questions you ask and the confidence you carry into a room.",
+  "You make things with your hands and bring your own ambitions to life. I admire the woman you are becoming.",
+  "With you, I can leave my unfinished thoughts on the table and trust you to understand me."]},
+ {title:"Our ordinary hours",act:"Learning you",lines:[
+  "Our calls can wander from childhood stories to the latest episode of Bleach. I never mind where they go.",
+  "I treasure the silly conversations and the comfortable silences. They have become my favourite kind of company.",
+  "Even after hours together, I sometimes miss you before the day is done. My heart always asks for an encore."]},
+ {title:"The miles between us",act:"Learning you",lines:[
+  "I remember walking those long miles to see you. Knowing you were at the end made every step worthwhile.",
+  "When we are apart, your messages bring a small piece of your day into mine.",
+  "I keep choosing the little things that make distance easier. A call, a check-in, a reminder that I am here."]},
+ {title:"Tomorrow, finally",act:"Durban memories",lines:[
+  "On 28 November, tomorrow felt wonderfully close. We talked about Durban, your nails and the hair you planned to do.",
+  "At the airport on the 29th, I saw your white dress and sun hat. For a moment, the whole place disappeared.",
+  "After all that waiting, there you were. I wanted to remember the feeling of finally having you near."]},
+ {title:"The wrong queue",act:"Durban memories",lines:[
+  "We found the wrong airport queue together. Somehow even getting lost felt like part of our adventure.",
+  "The hotel took its time getting ready. I was content to wait, because you were finally beside me.",
+  "For a few days, the life I had imagined with you became a collection of real, ordinary moments."]},
+ {title:"Durban under the sun",act:"Durban memories",lines:[
+  "Between conference sessions, we stole little breaks and traded looks that promised a good conversation later.",
+  "At the beach, we took pictures and let Durban become part of our story. I would revisit that sunlight with you.",
+  "Our hair experiment left dye on the hotel pillows. I still smile at the memory, even if the colour barely showed."]},
+ {title:"A night to remember",act:"Durban memories",lines:[
+  "At the gala, I loved seeing you dance. You brought your own light to the room.",
+  "After a long day, we found our way back to each other. Some memories will stay in our private archive.",
+  "Saturday came too soon. I wanted one more morning, one more conversation, one more hour with you."]},
+ {title:"A necklace to keep",act:"Choosing each other",lines:[
+  "At the airport we lingered over our memories, stretching the last minutes before the cab ride.",
+  "I took your necklace, only to learn you had meant to give it to me. Perhaps I was borrowing a reminder of you.",
+  "When the day became difficult for you, I wished I could have been there. Your safety and peace matter to me."]},
+ {title:"The pictures you send",act:"Choosing each other",lines:[
+  "Back in our separate routines, you sent me pictures. Each one felt like an invitation into your day.",
+  "I notice the effort behind those little messages. You make me feel considered even from far away.",
+  "Your encouragement has helped me build my salon software business and grow on LinkedIn. I want to cheer for your dreams too."]},
+ {title:"Our first official date",act:"Choosing each other",lines:[
+  "On 16 December, we got lost on the way to Ocean Basket. Our sense of direction clearly needs its own story.",
+  "You loved the restaurant more than I did, but sitting across from you made it a beautiful choice.",
+  "Afterwards we walked and talked. Going home, I caught myself saying how much I loved you to an empty room."]},
+ {title:"The camera and the lion",act:"Choosing each other",lines:[
+  "On 20 December in Rosebank, you came along as I finally found my camera. We negotiated a better price together.",
+  "Then came Hungry Lion, your enduring favourite, and another elevator story for our private collection.",
+  "I love that you stand beside me for the little milestones. I hope you always feel me standing beside yours."]},
+ {title:"Into the new year",act:"Our next chapter",lines:[
+  "As Pretoria and busy days bring more distance, remember that a quiet day can still hold a whole lot of love.",
+  "My wish for the new year is more laughter, gentle honesty, shared adventures and room for both our dreams.",
+  "1,367 hours into our story, I am grateful for every one. Happy New Year, MaMbulazi. Ngiyakuthanda."]}];
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frameHost=$('frames'), nodes=[];
+// Keep a small window of photographs mounted while the film advances.
+for(let i=0;i<5;i++){
+ const b=document.createElement('button');b.className='frame';
+ const blur=document.createElement('img');blur.className='blur';blur.alt='';
+ const photo=document.createElement('img');photo.className='photo';photo.alt='';
+ const num=document.createElement('span');num.className='number';
+ b.append(blur,photo,num);frameHost.append(b);
+ const node={b,blur,photo,num,index:-1};
+ b.addEventListener('click',()=>openPhoto(node.index));nodes.push(node);
+}
+let playhead=0,desired=0,raf=0,lastChapter=-1,lastBeat=-1,viewIndex=0,span=1;
+function measure(){
+ // One comfortable scroll interval per photograph, including the final frame.
+ span=Math.max(1,(photos.length-1)*Math.max(250,innerHeight*.42));
+ $('scrollspace').style.height=(span+innerHeight)+'px';
+ desired=clamp(scrollY/span,0,1)*(photos.length-1);wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(render)}
+function render(){
+ raf=0;
+ const delta=desired-playhead;
+ playhead=reduced.matches||Math.abs(delta)<.002?desired:playhead+delta*.18;
+ const frameIndex=clamp(Math.round(playhead),0,photos.length-1);
+ const w=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fw'));
+ const frameWidth=nodes[0].b.getBoundingClientRect().width||w;
+ const pitch=frameWidth+12;
+ const windowWidth=document.querySelector('.film-window').clientWidth;
+ const anchor=windowWidth*.09;
+ const base=Math.floor(playhead)-2;
+ nodes.forEach((n,j)=>{
+  const index=base+j;
+  if(index<0||index>=photos.length){n.b.style.visibility='hidden';n.index=-1;return}
+  n.b.style.visibility='visible';
+  if(n.index!==index){
+   n.index=index;n.photo.src=photos[index].src;n.blur.src=photos[index].src;
+   n.photo.alt='Journey photograph '+(index+1);
+   n.num.textContent=String(index+1).padStart(3,'0');
+   n.b.setAttribute('aria-label','Enlarge photograph '+(index+1));
+  }
+  n.b.style.transform='translate3d('+(anchor+(index-playhead)*pitch)+'px,0,0)';
+  n.b.tabIndex=index===frameIndex?0:-1;
+ });
+ const shift=-(playhead*pitch)%34;
+ document.querySelectorAll('.rail').forEach(r=>r.style.backgroundPositionX=shift+'px');
+ const rotation=playhead*pitch;
+ $('reelA').firstElementChild.style.transform='rotate('+(-rotation/85)+'rad)';
+ $('reelB').firstElementChild.style.transform='rotate('+(-rotation/55)+'rad)';
+ document.querySelector('.glow').style.opacity=Math.abs(delta)>.01?String(.91+.08*Math.sin(performance.now()*.025)):'1';
+ const progress=clamp(playhead/Math.max(1,photos.length-1),0,1);
+ const beat=clamp(Math.floor(progress*chapters.length*3),0,chapters.length*3-1);
+ const chapter=Math.floor(beat/3);
+ if(chapter!==lastChapter){
+  $('chapterLabel').textContent='Chapter '+String(chapter+1).padStart(2,'0')+' / 16 · '+chapters[chapter].act;
+  $('chapterTitle').textContent=chapters[chapter].title;lastChapter=chapter;
+ }
+ if(beat!==lastBeat){$('subtitle').textContent=chapters[chapter].lines[beat%3];lastBeat=beat}
+ $('hours').textContent=chapter===15?'Happy New Year · 1,367 hours of us':'1,367 hours of us';
+ $('counter').textContent=String(frameIndex+1).padStart(3,'0')+' / '+photos.length;
+ $('bar').style.width=(progress*100)+'%';
+ if(Math.abs(desired-playhead)>.002)wake();
+}
+function goFraction(f){window.scrollTo({top:clamp(f,0,1)*span,behavior:reduced.matches?'auto':'smooth'})}
+window.addEventListener('scroll',()=>{desired=clamp(scrollY/span,0,1)*(photos.length-1);wake()},{passive:true});
+window.addEventListener('resize',measure);
+$('home').onclick=()=>goFraction(0);
+chapters.forEach((c,i)=>{
+ const b=document.createElement('button');b.className='chapter';
+ const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');
+ const t=document.createElement('strong');t.textContent=c.title;t.style.fontWeight='400';
+ b.append(n,t);b.onclick=()=>{$('chapterDialog').close();goFraction((i+.015)/chapters.length)};
+ $('chapterList').append(b);
+});
+$('openChapters').onclick=()=>$('chapterDialog').showModal();
+$('closeChapters').onclick=()=>$('chapterDialog').close();
+function showPhoto(i){
+ viewIndex=clamp(i,0,photos.length-1);
+ $('largePhoto').src=photos[viewIndex].src;
+ $('photoCount').textContent=(viewIndex+1)+' / '+photos.length;
+ $('prevPhoto').disabled=viewIndex===0;$('nextPhoto').disabled=viewIndex===photos.length-1;
+}
+function openPhoto(i){if(i<0)return;showPhoto(i);$('viewer').showModal()}
+$('closeViewer').onclick=()=>$('viewer').close();
+$('prevPhoto').onclick=()=>showPhoto(viewIndex-1);
+$('nextPhoto').onclick=()=>showPhoto(viewIndex+1);
+document.addEventListener('keydown',e=>{
+ if($('viewer').open){
+  if(e.key==='ArrowLeft')showPhoto(viewIndex-1);
+  if(e.key==='ArrowRight')showPhoto(viewIndex+1);
+  return;
+ }
+ if($('chapterDialog').open)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();goFraction((desired+(e.key==='ArrowRight'?1:-1))/Math.max(1,photos.length-1));
+ }
+});
+const song=$('song');let userMuted=false;
+song.volume=.42;
+function musicState(){
+ $('music').textContent=song.paused?'♪ Play music':'♪ Pause music';
+ $('music').setAttribute('aria-pressed',String(!song.paused));
+}
+async function playSong(){try{await song.play()}catch{}musicState()}
+$('music').onclick=()=>{if(song.paused){userMuted=false;playSong()}else{userMuted=true;song.pause();musicState()}};
+// Browsers may require a gesture before allowing sound.
+function firstGesture(e){if(!userMuted&&!e.target.closest('#music')&&song.paused)playSong()}
+document.addEventListener('pointerdown',firstGesture,{once:true});
+document.addEventListener('keydown',firstGesture,{once:true});
+song.addEventListener('play',musicState);song.addEventListener('pause',musicState);
+playSong();measure();
+</script>
+</body>
+</html>
